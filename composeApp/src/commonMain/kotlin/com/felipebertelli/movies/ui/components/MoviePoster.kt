@@ -14,12 +14,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.felipebertelli.movies.domain.model.Movie
 import movies.composeapp.generated.resources.Res
 import movies.composeapp.generated.resources.minecraft_movie
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun MoviePoster(modifier: Modifier = Modifier) {
+fun MoviePoster(
+    modifier: Modifier = Modifier,
+    movie: Movie
+) {
     Column(
         modifier = modifier
             .width(140.dp)
@@ -30,16 +35,16 @@ fun MoviePoster(modifier: Modifier = Modifier) {
                 .height(210.dp),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Image(
+            AsyncImage(
                 modifier = Modifier
                     .fillMaxWidth(),
-                painter = painterResource(Res.drawable.minecraft_movie),
+                model = movie.posterUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop
             )
         }
         Text(
-            text = "Minecraft",
+            text = movie.tittle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.titleMedium
